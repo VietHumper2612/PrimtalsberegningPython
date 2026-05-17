@@ -1,0 +1,19 @@
+name: Simple Python Test
+author: Theis Jensen
+description: Simple Python application for Green Metrics Tool testing
+
+services:
+  python-app:
+    build: .
+    container_name: primtalsberegningpython
+    command: sleep infinity
+
+flow:
+  - name: Run prime calculation
+    container: primtalsberegningpython
+    commands:
+      - type: console
+        command: python main.py 10000000
+        note: Calculate primes up to 10000000
+
+
